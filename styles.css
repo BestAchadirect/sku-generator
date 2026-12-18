@@ -1,0 +1,70 @@
+:root { color-scheme: light; --ink:#24272c; --muted:#6c737d; --line:#d9dde3; --panel:#f8f9fb; --green:#16774b; --warn:#9a6200; }
+* { box-sizing: border-box; }
+body { margin:0; background:#fff; color:var(--ink); font:14px/1.45 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; }
+.sku-app { max-width:1160px; margin:32px auto; padding:0 22px; }
+.source { display:flex; align-items:center; gap:7px; flex-wrap:wrap; color:var(--muted); font-size:12px; margin-bottom:12px; }
+.source a { color:inherit; text-decoration:none; } .source a:hover { text-decoration:underline; }
+.source-dot { width:7px; height:7px; border-radius:50%; background:var(--green); }
+.source-status { margin-left:auto; }
+.input-area { display:flex; align-items:flex-end; gap:10px; margin-bottom:20px; }
+textarea { flex:1; min-width:0; min-height:96px; resize:vertical; padding:11px 12px; color:var(--ink); background:#fff; border:1px solid var(--line); border-radius:7px; font:13px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace; }
+button { border:0; border-radius:6px; padding:10px 16px; color:#fff; background:var(--green); font:600 13px/1.4 system-ui,sans-serif; white-space:nowrap; cursor:pointer; }
+button:hover { background:#11613c; }
+button:disabled { background:#89918d; cursor:not-allowed; }
+.input-area .export-button { border:1px solid var(--green); color:var(--green); background:#fff; }
+.input-area .export-button:hover:not(:disabled) { color:#fff; background:var(--green); }
+.input-area .export-button:disabled { color:#89918d; background:#f0f1f2; border-color:#c8cdd2; }
+.actions { display:grid; gap:9px; margin-bottom:20px; }
+.action { display:flex; align-items:center; flex-wrap:wrap; gap:9px; }
+.action .col-md-3 { flex:0 1 190px; min-width:150px; }
+.action .searchable-select { width:100%; }
+.action button { min-width:132px; padding:8px 13px; background:#fff; }
+.action-add .add-opt { border:1px solid var(--green); color:var(--green); }
+.action-add .add-opt:hover:not(:disabled) { color:#fff; }
+.action-delete .option-delete { border:1px solid #a43b3b; color:#a43b3b; }
+.action-delete .option-delete:hover:not(:disabled) { color:#fff; background:#a43b3b; }
+.action button:disabled { background:#f0f1f2; color:#89918d; border-color:#c8cdd2; }
+.action-hint { margin:0; color:var(--muted); font-size:11px; }
+button:focus-visible,textarea:focus-visible,select:focus-visible,.searchable-input:focus-visible { outline:2px solid #2679ba; outline-offset:2px; }
+.grid-wrap { overflow-x:auto; margin-bottom:16px; }
+table { width:100%; border-collapse:collapse; table-layout:auto; }
+th,td { border:1px solid var(--line); padding:9px 8px; text-align:center; vertical-align:middle; }
+th { font-weight:500; background:var(--panel); }
+th.axis { width:155px; min-width:140px; }
+.searchable-select { position:relative; display:inline-block; width:132px; max-width:100%; min-width:0; vertical-align:middle; }
+.searchable-input { display:block; width:100%; max-width:100%; min-width:0; padding:5px 7px; color:var(--ink); background:#fff; border:1px solid var(--line); border-radius:5px; font:12px/1.4 system-ui,sans-serif; }
+.searchable-select.clearable .searchable-input { padding-right:27px; }
+.searchable-clear { position:absolute; z-index:2; top:50%; right:4px; transform:translateY(-50%); display:flex; align-items:center; justify-content:center; width:20px; height:20px; min-width:0!important; padding:0!important; border:0; border-radius:50%; color:var(--muted); background:transparent!important; font:18px/1 system-ui,sans-serif; cursor:pointer; pointer-events:auto; }
+.searchable-clear:hover:not(:disabled) { color:var(--ink); background:#e9edf0!important; }
+.searchable-clear:disabled,.searchable-clear[hidden] { display:none; }
+.searchable-input.attr { font-weight:600; }
+.searchable-input::placeholder { color:#77808b; opacity:1; }
+.searchable-input:disabled { background:#f0f1f2; color:#89918d; cursor:not-allowed; }
+.searchable-options { position:fixed; z-index:2000; overflow-y:auto; padding:4px 0; color:var(--ink); background:#fff; border:1px solid var(--line); border-radius:5px; box-shadow:0 6px 18px rgba(0,0,0,.18); text-align:left; }
+.searchable-options[hidden] { display:none; }
+.searchable-option { padding:6px 9px; font-size:12px; line-height:1.35; cursor:pointer; overflow-wrap:anywhere; }
+.searchable-option:hover,.searchable-option.active { background:#e9f2ed; }
+.searchable-option[aria-selected="true"]::after { content:"✓"; float:right; margin-left:12px; color:var(--green); font-weight:700; }
+.searchable-hint { padding:7px 9px; color:var(--muted); font-size:11px; }
+.attr-wrap,.option-wrap { display:flex; flex-direction:column; justify-content:center; align-items:center; gap:4px; }
+.option-control { display:flex; justify-content:center; align-items:center; gap:4px; }
+.change-comparison { max-width:100%; color:var(--muted); font-size:11px; font-weight:400; line-height:1.25; overflow-wrap:anywhere; }
+.cell { height:75px; min-width:148px; }
+.sku { font:600 12px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace; white-space:nowrap; }
+.review-section { margin:16px 0; }
+.review-section h2 { margin:0 0 8px; font-size:13px; font-weight:600; }
+.review-list { display:grid; gap:6px; margin:0; padding:0; list-style:none; }
+.review-item { padding:8px 10px; border:1px solid var(--line); border-radius:5px; background:var(--panel); overflow-wrap:anywhere; }
+.review-detail { margin-top:3px; color:var(--warn); font-size:11px; }
+.new { color:var(--green); font-weight:600; }
+.duplicate-generated { color:var(--warn); }
+.small { font-size:11px; color:var(--muted); margin-top:3px; }
+.available-sku { color:var(--green); }
+.potential-sku { color:var(--warn); }
+.muted,.generated { color:var(--muted); }
+.warning { color:var(--warn); }
+.warn-icon { font-size:15px; color:var(--warn); flex:none; }
+.legend { display:flex; flex-wrap:wrap; gap:15px; font-size:11px; color:var(--ink); margin:12px 0; }
+#sku-errors { color:var(--warn); font-size:12px; overflow-wrap:anywhere; white-space:pre-line; }
+.sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
+@media (max-width:480px) { .sku-app { margin:18px auto; padding:0 12px; } .input-area { flex-direction:column; align-items:stretch; } button { align-self:flex-end; } }

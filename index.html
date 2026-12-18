@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SKU Generator Grid</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="sku-engine.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="sku-app">
+    <div class="source"><span class="source-dot"></span><a href="Jewelry_Option_Definitions.csv">Jewelry_Option_Definitions</a><span id="source-status" class="source-status">Loading definitions…</span></div>
+    <div class="input-area">
+      <label class="sr-only" for="sku-paste">Paste SKUs</label>
+      <textarea id="sku-paste" rows="4" spellcheck="false" placeholder="Paste SKUs here, one per line">LBB3-F02A07
+LBB3-F03A09
+LBB3-F02A08
+LBB3-F03A10</textarea>
+      <button id="detect-button" type="button" disabled>Detect SKUs</button>
+      <button id="export-csv-button" class="export-button" type="button" disabled>Export CSV</button>
+    </div>
+    <div class="actions" aria-label="Attribute actions">
+      <div class="row action action-add mb-3">
+        <div class="col-md-3">
+          <label class="sr-only" for="add-attribute-select">Attribute to add</label>
+          <select name="first_select_name" id="add-attribute-select" class="form-control" disabled>
+            <option value="default">Choose attribute</option>
+          </select>
+        </div>
+        <div class="col-md-3">
+          <label class="sr-only" for="add-attribute-option-select">Option value to add</label>
+          <select name="second_select_name" id="add-attribute-option-select" class="form-control" disabled>
+            <option value="" disabled selected hidden>Choose value</option>
+          </select>
+        </div>
+        <button id="add-attribute-button" class="btn btn-outline-success font-weight-bold text-uppercase add-opt" type="button" disabled>Add attribute</button>
+      </div>
+      <div class="row action action-delete mb-3">
+        <div class="col-md-3">
+          <label class="sr-only" for="delete-attribute-select">Attribute to delete</label>
+          <select name="first_select_name" id="delete-attribute-select" class="form-control" disabled>
+            <option value="default">Choose attribute</option>
+          </select>
+        </div>
+        <div class="col-md-3">
+          <label class="sr-only" for="delete-attribute-option-select">Option values to delete</label>
+          <select name="second_select_name" id="delete-attribute-option-select" class="form-control" disabled>
+            <option value="" disabled selected hidden>Choose value</option>
+          </select>
+        </div>
+        <button id="delete-attribute-button" class="btn btn-outline-danger font-weight-bold text-uppercase option-delete" type="button" disabled>Delete</button>
+      </div>
+      <p class="action-hint">Add applies to every eligible pasted SKU; it is blocked if any supported SKU already has two options. Delete accepts one or more option values and removes every matching SKU combination in the selected row(s) or column(s). Run Detect SKUs again after editing the input or grid before using these bulk actions.</p>
+    </div>
+    <div id="grid-output" aria-label="Editable SKU grid"></div>
+    <p id="sku-errors" role="status" aria-live="polite" hidden></p>
+    <div class="legend"><span>Original SKU</span><span class="new">New SKU</span><span class="muted">Generated · Unverified</span><span class="warning">⚠ Invalid option</span></div>
+  </main>
+</body>
+</html>
