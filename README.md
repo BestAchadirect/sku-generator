@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # SKU Generator Grid
 
 A browser-based tool for parsing, validating, and editing SKU lists using the
@@ -23,3 +24,6 @@ installation:
 ```powershell
 node --test tests/sku-engine.test.js
 ```
+=======
+# sku-generator
+>>>>>>> 1dbc9dc984793c4ec7e568ec8c315e7024c9c19e
